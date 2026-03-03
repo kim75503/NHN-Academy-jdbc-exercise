@@ -19,14 +19,14 @@ class BasicConnectionPoolTest {
     static Connection connection5;
 
     @BeforeAll
-    static void setUp() {
+    static void setUp() throws SQLException {
         //todo#0 - jdbcUrl, username, password를 설정하세요
-        basicConnectionPool = new BasicConnectionPool(com.mysql.cj.jdbc.Driver.class.getName(),"","","",5);
+        basicConnectionPool = new BasicConnectionPool(com.mysql.cj.jdbc.Driver.class.getName(),"jdbc:mysql://s4.java21.net:13306/nhn_academy_8","nhn_academy_8","zq#ueLhsLMT258C?",5);
     }
 
     @AfterAll
     static void connectionClose() throws SQLException {
-        basicConnectionPool.distory();
+        basicConnectionPool.destroy();
     }
 
     @Test
@@ -71,7 +71,7 @@ class BasicConnectionPoolTest {
     @Test
     @Order(3)
     @DisplayName("release connection")
-    void releaseConnection() {
+    void releaseConnection() throws SQLException {
         basicConnectionPool.releaseConnection(connection1);
         basicConnectionPool.releaseConnection(connection2);
         basicConnectionPool.releaseConnection(connection3);
