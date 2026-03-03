@@ -13,7 +13,7 @@ public class DbUtils {
         Connection connection = null;
         try {
             //todo connection.
-            connection = DriverManager.getConnection("jdbc:mysql://133.186.241.167:3306/nhn_academy_0","nhn_academy_0","1j0OTaJgkS1@$dWl");
+            connection = DriverManager.getConnection("jdbc:mysql://s4.java21.net:13306/nhn_academy_8","nhn_academy_8","zq#ueLhsLMT258C?");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
