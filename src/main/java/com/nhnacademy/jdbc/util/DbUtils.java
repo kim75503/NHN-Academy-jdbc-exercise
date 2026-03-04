@@ -13,11 +13,11 @@ public class DbUtils {
         Connection connection = null;
         try {
             //todo connection.
-            connection = DriverManager.getConnection("jdbc:mysql://ip:3306/{database}","user_name","password");
+            connection = DriverManager.getConnection("jdbc:mysql://s4.java21.net:13306/nhn_academy_8","nhn_academy_8","zq#ueLhsLMT258C?");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        
+
         return connection;
     }
 
