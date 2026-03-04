@@ -38,7 +38,7 @@ public class StatementStudentRepository implements StudentRepository {
     @Override
     public Optional<Student> findById(String id){
         //todo#2 student 조회
-        String sql = String.format("select id, name, gender, age from jdbc_students where id = '%s'", id);
+        String sql = String.format("select id, name, gender, age, created_at from jdbc_students where id = '%s'", id);
 
         try(Connection connection = DbUtils.getConnection();
             Statement statement = connection.createStatement();
@@ -61,8 +61,11 @@ public class StatementStudentRepository implements StudentRepository {
     @Override
     public int update(Student student){
         //todo#3 student 수정, name <- 수정합니다.
-        String sql = String.format("update jdbc_students set name= '%s' where id ='%s'"
-                , student.getName(), student.getId());
+        String sql = String.format("update jdbc_students set name= '%s', gender= '%s', age=%d where id ='%s'"
+                , student.getName()
+                ,student.getGender()
+                ,student.getAge()
+                , student.getId());
         try (Connection conn = DbUtils.getConnection();
              Statement stmt = conn.createStatement()) {
             return stmt.executeUpdate(sql);
