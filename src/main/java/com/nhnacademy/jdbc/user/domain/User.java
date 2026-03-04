@@ -1,6 +1,7 @@
 package com.nhnacademy.jdbc.user.domain;
 
 import java.util.Objects;
+import java.util.prefs.Preferences;
 
 public class User {
 
