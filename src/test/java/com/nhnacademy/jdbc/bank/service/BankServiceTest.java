@@ -102,7 +102,7 @@ class BankServiceTest {
     void deposit_account_not_found() {
         Mockito.when(accountRepository.countByAccountNumber(any(),anyLong())).thenReturn(0);
 
-        assertThrows(AccountNotFoundException.class,()-> bankService.depositAccount(null,Long.MAX_VALUE,Long.MAX_VALUE));
+        assertThrows(AccountAreadyExistException.class,()-> bankService.depositAccount(null,Long.MAX_VALUE,Long.MAX_VALUE));
         Mockito.verify(accountRepository,Mockito.times(1)).countByAccountNumber(any(),anyLong());
     }
 

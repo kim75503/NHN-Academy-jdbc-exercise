@@ -3,49 +3,105 @@ package com.nhnacademy.jdbc.bank.repository.impl;
 import com.nhnacademy.jdbc.bank.domain.Account;
 import com.nhnacademy.jdbc.bank.repository.AccountRepository;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.Optional;
 
 public class AccountRepositoryImpl implements AccountRepository {
 
     public Optional<Account> findByAccountNumber(Connection connection, long accountNumber){
         //todo#1 계좌-조회
-        return Optional.empty();
-    }
+            String sql = "select account_number, name, balance from jdbc_account where account_number = ?";
+
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setLong(1, accountNumber);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return Optional.of(new Account(
+                                rs.getLong("account_number"),
+                                rs.getString("name"),
+                                rs.getLong("balance")
+                        ));
+                    }
+                    return Optional.empty();
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
     @Override
     public int save(Connection connection, Account account) {
         //todo#2 계좌-등록, executeUpdate() 결과를 반환 합니다.
-        return 0;
+        String sql = "insert into jdbc_account (account_number,name, balance) values(?,?,?)";
+
+        try(PreparedStatement ps = connection.prepareStatement(sql)){
+            ps.setLong(1,account.getAccountNumber());
+            ps.setString(2,account.getName());
+            ps.setLong(3,account.getBalance());
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public int countByAccountNumber(Connection connection, long accountNumber){
         int count=0;
         //todo#3 select count(*)를 이용해서 계좌의 개수를 count해서 반환
+        String sql = "select count(*) as cnt from jdbc_account where account_number=?";
 
-        return count;
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, accountNumber);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt("cnt");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public int deposit(Connection connection, long accountNumber, long amount){
         //todo#4 입금, executeUpdate() 결과를 반환 합니다.
+        String sql = "UPDATE jdbc_account set balance = balance + ? where account_number = ?";
 
-        return 0;
+        try(PreparedStatement ps = connection.prepareStatement(sql)){
+            ps.setLong(1,amount);
+            ps.setLong(2,accountNumber);
+
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public int withdraw(Connection connection, long accountNumber, long amount){
         //todo#5 출금, executeUpdate() 결과를 반환 합니다.
-        return 0;
+        String sql = "update jdbc_account set balance = balance - ? where account_number = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, amount);
+            ps.setLong(2, accountNumber);
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public int deleteByAccountNumber(Connection connection, long accountNumber) {
         //todo#6 계좌 삭제, executeUpdate() 결과를 반환 합니다.
-        return 0;
+        String sql = "delete from jdbc_account where account_number = ?";
+
+        try (PreparedStatement psmt = connection.prepareStatement(sql)) {
+            psmt.setLong(1, accountNumber);
+            return psmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
